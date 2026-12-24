@@ -11,7 +11,7 @@
 <meta property="og:title" content="Valora Park – Yozgat 3D gezinti">
 <meta property="og:description" content="Yozgat Adnan Menderes Bulvarı üzerindeki Valora Park’ı 3D gezin: bloğa ve kata dokunun, balkon manzarasına bakın, örnek dairede ve bahçede yürüyün. ÜNLÜ İNŞAAT.">
 <meta property="og:url" content="https://unluinsaat.github.io/">
-<meta property="og:image" content="https://unluinsaat.github.io/paylasim.jpg?v=2">
+<meta property="og:image" content="https://unluinsaat.github.io/paylasim.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>
 (function(){var t0=Date.now();window.iz=function(m){var y=document.getElementById('yza');if(y&&(/^(HATA|RED|DURDU)/.test(m)||Date.now()-t0>15000))y.textContent=String(m).slice(0,90)};
-addEventListener('error',function(x){iz('HATA '+(x.message||(x.target&&(x.target.src||x.target.href))||'?'))},true);addEventListener('unhandledrejection',function(x){iz('RED '+(x.reason&&x.reason.message||x.reason))});
+addEventListener('error',function(x){if(x.target&&/fonts\./.test(x.target.href||''))return;iz('HATA '+(x.message||(x.target&&(x.target.src||x.target.href))||'?'))},true);addEventListener('unhandledrejection',function(x){iz('RED '+(x.reason&&x.reason.message||x.reason))});
 var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap';l.media='print';l.onload=function(){l.media='all'};document.head.appendChild(l)})();
 </script>
 <style>
@@ -178,6 +178,11 @@ body.icerde #icbar{display:flex}
 #icad{font-size:16px;padding:8px 18px;border-radius:20px;text-align:center}
 .serit{display:flex;gap:6px;max-width:100%;overflow-x:auto;padding:5px;border-radius:27px;scrollbar-width:none}.serit::-webkit-scrollbar{display:none}
 .serit button{height:44px;padding:0 16px;border-radius:22px;white-space:nowrap;font-size:15px;flex:none}.serit button.on{background:rgba(244,240,233,.95);color:#1b1b1c}
+/* hazırlayan ve düzenleyen: Korenerji */
+.kor{display:inline-flex;flex-direction:column;align-items:stretch;color:var(--y)}.kor .hz{font-size:11.5px;font-weight:500;letter-spacing:.06em;color:var(--s);margin-bottom:6px;text-align:center;white-space:nowrap}.kor .k1{font-size:28px;font-weight:600;line-height:1;letter-spacing:.03em;white-space:nowrap;text-align:center}.kor .k2{font-size:11px;font-weight:500;line-height:1;margin-top:7px;white-space:nowrap;display:flex;justify-content:space-between}.kor .tl{display:flex;gap:14px;justify-content:space-between;border-top:1px solid var(--c);margin-top:9px;padding-top:7px;font-size:13.5px;font-variant-numeric:tabular-nums}.kor a{white-space:nowrap}
+#kor{position:fixed;z-index:4;right:18px;bottom:calc(18px + var(--alt));border-radius:16px;padding:12px 16px 10px;transition:opacity .35s;opacity:0;pointer-events:none}body.sitede:not(.film):not(.panel):not(.icerde):not(.sunum):not(.saatli) #kor{opacity:1;pointer-events:auto}
+#yuk .kor{justify-self:center;margin-top:34px}
+@media(max-width:800px){#kor{right:10px;bottom:calc(82px + var(--alt));padding:9px 12px 8px}#kor .hz{font-size:10.5px;letter-spacing:.02em;margin-bottom:4px}#kor .k1{font-size:21px}#kor .k2{font-size:8.6px;margin-top:5px}#kor .tl{flex-direction:column;gap:3px;align-items:center;font-size:13px;margin-top:7px;padding-top:6px}body.sitede #ipucu{bottom:calc(224px + var(--alt))}}
 #yuk{position:fixed;inset:0;z-index:20;background:#17181a;display:grid;place-content:center;text-align:center;transition:opacity .7s;padding:24px}
 #yza{display:block;margin-top:4px;font-size:12px;color:rgba(244,240,233,.42);min-height:1.3em;max-width:84vw;overflow-wrap:anywhere}
 #yzd{display:block;margin-top:12px;font-size:14px;color:var(--s);min-height:1.3em;max-width:80vw}
@@ -201,9 +206,11 @@ body.yur #ad{text-shadow:0 1px 7px rgba(0,0,0,.6)}body.yur .golge.u{opacity:.45}
 <div id="mplan" role="img" aria-label="Kat planı üzerinde yeriniz"></div>
 <div id="icbar"><div id="icad" class="cam"></div><div class="serit cam" id="serit"></div></div>
 <div id="inen"></div><div id="uyari" class="cam" role="status"></div>
-<div id="yuk"><b>VALORA PARK</b><p>Ünlü İnşaat, Yozgat</p><div id="cub"><i></i></div><small id="yzd"></small><small id="yza"></small></div>
-<script src="dis3.js?v=2"></script>
-<script src="ev.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<div id="yuk"><b>VALORA PARK</b><p>Ünlü İnşaat, Yozgat</p><div id="cub"><i></i></div><small id="yzd"></small><small id="yza"></small><div class="kor"><div class="hz">Hazırlayan ve düzenleyen</div><div class="k1">KORENERJİ</div><div class="k2" data-j="MÜHENDİSLİK - MİMARLIK" aria-label="Mühendislik - Mimarlık"></div><div class="tl"><a href="tel:+905340624223">0534 062 42 23</a><a href="tel:+905384383228">0538 438 32 28</a></div></div></div>
+<div id="kor" class="cam"><div class="kor"><div class="hz">Hazırlayan ve düzenleyen</div><div class="k1">KORENERJİ</div><div class="k2" data-j="MÜHENDİSLİK - MİMARLIK" aria-label="Mühendislik - Mimarlık"></div><div class="tl"><a href="tel:+905340624223">0534 062 42 23</a><a href="tel:+905384383228">0538 438 32 28</a></div></div></div>
+<script>for(const e of document.querySelectorAll('[data-j]'))for(const c of e.dataset.j){const s=document.createElement('span');s.textContent=c===' '?'\u00a0':c;e.append(s)}</script>
+<script src="dis3.js?v=3"></script>
+<script src="ev.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

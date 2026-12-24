@@ -1,3 +1,3 @@
-# Yozgat 3D site gezintisi
+# Valora Park – Yozgat 3D gezinti
 
 https://unluinsaat.github.io

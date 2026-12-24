@@ -52,7 +52,7 @@ function sinirla(){const s=Math.max(W/IW,H/IH)*z*hek,mx=Math.max(0,(IW*s-W)/2),m
 function ekran(q){const d=v3(q,C.p),b=nok(d,C.i);if(b<1)return null;const Y=yerlesim();return[Y.x+Y.w*(.5+nok(d,C.s)/b/C.tx/2),Y.y+Y.h*(.5-nok(d,C.u)/b/C.ty/2),b]}
 
 /* ---------- çizim ---------- */
-function boyut(){DPR=Math.min(devicePixelRatio||1,3);W=innerWidth;H=innerHeight;const y=W/H<.82?'d':'y';for(const c of[tuval,kureT,evT,bhT]){let k=DPR;const m=c===tuval?5.2e6:c===kureT?3.2e6:W<800?2.7e6:3.6e6;if(W*H*k*k>m)k=Math.sqrt(m/(W*H));c.width=Math.round(W*k);c.height=Math.round(H*k)}
+function boyut(){DPR=Math.min(devicePixelRatio||1,3);W=innerWidth;H=innerHeight;const y=W/H<1.12?'d':'y';for(const c of[tuval,kureT,evT,bhT]){let k=DPR;const m=c===tuval?5.2e6:c===kureT?3.2e6:W<800?2.7e6:3.6e6;if(W*H*k*k>m)k=Math.sqrt(m/(W*H));c.width=Math.round(W*k);c.height=Math.round(H*k)}
   if(y!==sekil){sekil=y;buyuk=null;if(gor==='blok')blokAc(secB,true)}IW=KAM[sekil].en*100;IH=KAM[sekil].boy*100;if(acildi)halka().baslat();payAyar();kirli=true;ikinci()}
 function payAyar(){hkx=0;hky=0;hek=1;if(document.body.classList.contains('panel')){if(W>800){hkx=-205;hek=(W+410)/W}else hky=-Math.min(panel.offsetHeight,H*.56)/2+(gor==='blok'?H*.03:0)}sinirla();kirli=true}
 function bas(img,o=1,r){const Y=yerlesim(),k=tuval.width/W;cx.globalAlpha=o;if(r)cx.drawImage(img,...r,Y.x*k,Y.y*k,Y.w*k,Y.h*k);else cx.drawImage(img,Y.x*k,Y.y*k,Y.w*k,Y.h*k);cx.globalAlpha=1}
@@ -151,11 +151,11 @@ function blokGoster(b,img,u){gor='blok';z=1;px=py=0;buyuk={img,ad:u,i:-1,an:0};b
 async function blokAc(b,sessiz){if(!b)return;const no=++gitNo,ilk=gor!=='blok'||secB!==b,site=gor==='site'&&!sessiz;nokAcik=false;secB=b;if(ilk&&!sessiz){secK=null;secD=null}
   const u=`b/${sekil}${mod}/${b.ad}.webp`,im=resim(u);im.catch(()=>0);if(sessiz&&secD!==null)daireGoster();else blokPanel();const hata=()=>uyar('Görüntü yüklenemedi, tekrar deneyin');
   if(!site){try{const img=await im;if(no!==gitNo)return;gecisAc(ilk?520:380,ilk?.12:0);blokGoster(b,img,u)}catch(e){hata()}return}
-  const v=dosya(`u/${sekil}${mod}/${b.ad}.mp4`),i=blokKare(b);z=1;px=py=0;hiz=0;hedef=i;kirli=true;const t0=performance.now();
+  const v=mod==='g'?Promise.resolve(null):dosya(`u/${sekil}${mod}/${b.ad}.mp4`),i=blokKare(b);z=1;px=py=0;hiz=0;hedef=i;kirli=true;const t0=performance.now();
   while(hedef!==null&&performance.now()-t0<1600)await bekleT(40);if(no!==gitNo)return;idx=i;hedef=null;kirli=true;await bekleT(30);
   const url=await sinirli(v,2500);if(no!==gitNo)return;gor='ucus';kirli=true;const ok=await ucur(url);let img;try{img=await im}catch(e){if(no===gitNo){gor='site';vKapat();hata()}return}
   if(no!==gitNo)return;if(!ok)gecisAc(620,.22);blokGoster(b,img,u);requestAnimationFrame(()=>requestAnimationFrame(()=>vKapat(ok?200:0)))}
-async function blokCik(){const b=secB,no=++gitNo,i=blokKare(b),v=dosya(`u/${sekil}${mod}/${b.ad}r.mp4`);pKap();sekme('site');z=1;px=py=0;hiz=0;hedef=null;idx=i;halka().baslat();for(let q=0;q<30&&!halka().blob.some(b=>b);q++)await bekleT(60);if(no!==gitNo)return;const url=await sinirli(v,700);if(no!==gitNo)return;
+async function blokCik(){const b=secB,no=++gitNo,i=blokKare(b),v=mod==='g'?Promise.resolve(null):dosya(`u/${sekil}${mod}/${b.ad}r.mp4`);pKap();sekme('site');z=1;px=py=0;hiz=0;hedef=null;idx=i;halka().baslat();for(let q=0;q<30&&!halka().blob.some(b=>b);q++)await bekleT(60);if(no!==gitNo)return;const url=await sinirli(v,700);if(no!==gitNo)return;
   gor='ucus';katS.innerHTML='';kirli=true;const ok=await ucur(url);if(no!==gitNo)return;if(!ok)gecisAc(520,-.12);gor='site';secB=null;buyuk=null;kirli=true;ikinci();halka().al(i);for(let q=0;q<25&&!halka().kare.size&&!(buyuk&&buyuk.i===i);q++)await bekleT(40);kirli=true;requestAnimationFrame(()=>requestAnimationFrame(()=>vKapat(ok?240:0)))}
 function pAc(b,ic,tam){$('pt').innerHTML=b;$('pi').innerHTML=ic;$('pi').scrollTop=0;panel.classList.toggle('tam',!!tam);document.body.classList.add('panel');requestAnimationFrame(payAyar)}
 function pKap(){document.body.classList.remove('panel');filtre=null;payAyar()}

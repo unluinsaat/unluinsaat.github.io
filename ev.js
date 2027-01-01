@@ -1,7 +1,7 @@
 // İçeride yürüme: her noktanın fotoğraf kalitesindeki 360 görüntüsü, sade 3B ağ üzerine düşürülür; hareket akıcı, durunca tam çözünürlük.
 const kis_=v=>v<0?0:v>1?1:v;
 // telefonda görüntü açma ve sıkıştırma ayrı işçilerde (evis.js): yürürken ekran beklemez
-const ISC={w:null,no:0,ac(){if(!this.w){this.w=[];try{if(window.Worker&&window.OffscreenCanvas&&!window.ISCYOK)for(let i=0;i<2;i++){const w=new Worker('evis.js?v=15');w.B=new Map;w.onmessage=e=>{const q=w.B.get(e.data.no);if(q)q(e.data)};w.onerror=e=>{e.preventDefault?.();window.iz&&window.iz('işçi hata '+(e.message||''));this.kapat()};this.w.push(w)}}catch(e){this.w=[]}}return this.w.length>0},
+const ISC={w:null,no:0,ac(){if(!this.w){this.w=[];try{if(window.Worker&&window.OffscreenCanvas&&!window.ISCYOK)for(let i=0;i<2;i++){const w=new Worker('evis.js?v=17');w.B=new Map;w.onmessage=e=>{const q=w.B.get(e.data.no);if(q)q(e.data)};w.onerror=e=>{e.preventDefault?.();window.iz&&window.iz('işçi hata '+(e.message||''));this.kapat()};this.w.push(w)}}catch(e){this.w=[]}}return this.w.length>0},
   kapat(){const L=this.w||[];this.w=[];for(const w of L){for(const[no,q]of[...w.B])q({no,hata:'işçi'});w.terminate()}},
   ver(b,kol,sat,astc,yuz){return new Promise((ok,no_)=>{const w=[...this.w].sort((x,y)=>x.B.size-y.B.size)[0];if(!w){no_(Error('işçi yok'));return}const no=++this.no;w.B.set(no,m=>{if(m.hata){w.B.delete(no);no_(Error('işçi '+m.hata))}else if(m.son){w.B.delete(no);ok()}else yuz(m)});w.postMessage({no,b,kol,sat,pay:8,astc:astc?1:0})})}};
 class Ev{
